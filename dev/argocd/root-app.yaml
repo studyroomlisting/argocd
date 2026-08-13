@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app-of-apps-dev
+  namespace: argocd
+spec:
+  project: demo-apps
+  source:
+    repoURL: https://github.com/studyroomlisting/argocd.git
+    targetRevision: HEAD
+    path: dev/_apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

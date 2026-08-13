@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: demo-apps
+  namespace: argocd
+spec:
+  description: Demo GitOps project for minikube (dev stage)
+  sourceRepos:
+    - 'https://github.com/studyroomlisting/argocd.git'
+  destinations:
+    - namespace: '*'
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'

@@ -1,0 +1,24 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: uniper-dev
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: animalfeed-dev
+  namespace: argocd
+spec:
+  project: demo-apps
+  source:
+    repoURL: https://github.com/studyroomlisting/argocd.git
+    targetRevision: HEAD
+    path: dev/animalfeed
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: uniper-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

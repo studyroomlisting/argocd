@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: coderegistry
+spec:
+  type: ClusterIP
+  selector:
+    app: coderegistry
+  ports:
+    - port: 80
+      targetPort: http
+      name: http
